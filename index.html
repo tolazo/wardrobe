@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+  <head>
+    <meta charset="UTF-8">
+    <title>Wardrobe: Built for your closet</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background-color: #ecebe6;
+        color: #17171a;
+      }
+
+      p,
+      td,
+      th,
+      label {
+        font: 17px/1.6 Helvetica, Arial, sans-serif;
+      }
+
+      h1,
+      h2,
+      h3 {
+        font-family: Georgia, serif;
+        margin: 0 0 24px;
+      }
+
+      h1 {
+        font-size: 150px;
+        text-align: center;
+        letter-spacing: -4px;
+      }
+
+      h2 {
+        font-size: 44px;
+      }
+
+      .container {
+        width: 1200px;
+        margin: 0 auto;
+      }
+
+      nav ul {
+        list-style: none;
+        display: flex;
+        justify-content: center;
+        gap: 48px;
+        padding: 24px 0;
+        margin: 0;
+      }
+
+      a:link {
+        color: #17171a;
+      }
+
+      a:visited {
+        color: #4a3f6b;
+      }
+
+      a:hover {
+        color: #2b5fd9;
+      }
+
+      a:active {
+        color: #c0392b;
+      }
+
+      section {
+        padding: 72px 0;
+        border-bottom: 1px solid #bbb;
+      }
+
+      .rack {
+        display: flex;
+        justify-content: center;
+        border-top: 6px solid #999;
+      }
+
+      .rack img {
+        width: 130px;
+        height: 267px;
+        object-fit: cover;
+        transition: width 0.3s;
+      }
+
+      .rack img:hover {
+        width: 200px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 32px;
+      }
+
+      .card {
+        background: white;
+        padding: 24px;
+        text-align: center;
+        border-radius: 12px;
+      }
+
+      label {
+        margin-right: 24px;
+      }
+
+      .preview {
+        width: 300px;
+        margin: 32px auto 0;
+      }
+
+      .preview img {
+        display: none;
+      }
+
+      .preview .p-jeans,
+      .preview .p-cargos,
+      .preview .p-shorts {
+        margin-top: -90px;
+      }
+
+      #tee:checked~.preview .p-tee {
+        display: block;
+      }
+
+      #hoodie:checked~.preview .p-hoodie {
+        display: block;
+      }
+
+      #jacket:checked~.preview .p-jacket {
+        display: block;
+      }
+
+      #jeans:checked~.preview .p-jeans {
+        display: block;
+      }
+
+      #cargos:checked~.preview .p-cargos {
+        display: block;
+      }
+
+      #shorts:checked~.preview .p-shorts {
+        display: block;
+      }
+
+      .photo {
+        float: left;
+        margin: 0 40px 16px 0;
+      }
+
+      .about {
+        display: flow-root;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+      }
+
+      th,
+      td {
+        border: 1px solid #bbb;
+        padding: 12px;
+        text-align: left;
+      }
+
+      footer {
+        text-align: center;
+        padding: 32px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <nav>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#mix">Mix and Match</a></li>
+          <li><a href="#outfits">Outfits</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+      </nav>
+
+      <section id="home">
+        <h1>WARDROBE</h1>
+        <div class="rack">
+          <img src="images/tee.png" width="200" height="267" alt="Black tee on a hanger">
+          <img src="images/hoodie.png" width="200" height="267" alt="Grey hoodie on a hanger">
+          <img src="images/jacket.png" width="200" height="267" alt="Denim jacket on a hanger">
+          <img src="images/jeans.png" width="200" height="267" alt="Blue jeans on a hanger">
+          <img src="images/cargos.png" width="200" height="267" alt="Olive cargos on a hanger">
+          <img src="images/shorts.png" width="200" height="267" alt="Black shorts on a hanger">
+        </div>
+      </section>
+
+      <section id="mix">
+        <h2>Mix and Match</h2>
+        <p>Pick one top and one bottom to preview the look.</p>
+        <input type="radio" name="top" id="tee" checked>
+        <label for="tee">Black tee</label>
+        <input type="radio" name="top" id="hoodie">
+        <label for="hoodie">Grey hoodie</label>
+        <input type="radio" name="top" id="jacket">
+        <label for="jacket">Denim jacket</label>
+        <input type="radio" name="bottom" id="jeans" checked>
+        <label for="jeans">Blue jeans</label>
+        <input type="radio" name="bottom" id="cargos">
+        <label for="cargos">Olive cargos</label>
+        <input type="radio" name="bottom" id="shorts">
+        <label for="shorts">Black shorts</label>
+        <div class="preview">
+          <img class="p-tee" src="images/tee.png" width="300" height="400" alt="Black tee in outfit preview">
+          <img class="p-hoodie" src="images/hoodie.png" width="300" height="400" alt="Grey hoodie in outfit preview">
+          <img class="p-jacket" src="images/jacket.png" width="300" height="400" alt="Denim jacket in outfit preview">
+          <img class="p-jeans" src="images/jeans.png" width="300" height="400" alt="Blue jeans in outfit preview">
+          <img class="p-cargos" src="images/cargos.png" width="300" height="400" alt="Olive cargos in outfit preview">
+          <img class="p-shorts" src="images/shorts.png" width="300" height="400" alt="Black shorts in outfit preview">
+        </div>
+      </section>
+
+      <section id="outfits">
+        <h2>Outfit Playlists</h2>
+        <p>Think of each outfit as a playlist and each piece as a song.</p>
+        <div class="grid">
+          <div class="card"><img src="images/hoodie.png" width="200" height="267" alt="Grey hoodie">
+            <h3>8:30 Lecture</h3>
+            <p>Grey hoodie and blue jeans. <i>Zero effort.</i></p>
+          </div>
+          <div class="card"><img src="images/jacket.png" width="200" height="267" alt="Denim jacket">
+            <h3>Night Out</h3>
+            <p>Denim jacket and olive cargos.</p>
+          </div>
+          <div class="card"><img src="images/tee.png" width="200" height="267" alt="Black tee">
+            <h3>Summer Repeat</h3>
+            <p>Black tee and black shorts.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="about">
+        <h2>About Me</h2>
+        <img class="photo" src="images/jacket.png" width="240" height="320" alt="Placeholder for a photo of me">
+        <p><strong>Timothy Olazo</strong>, 2A GBDA at the University of Waterloo.</p>
+        <p>[Write two or three sentences about why clothes matter to you.]</p>
+        <p>Wishlist inspiration lives on <a href="https://www.pinterest.com/">Pinterest</a>.</p>
+        <table>
+          <tr>
+            <th>Piece</th>
+            <th>Status</th>
+            <th>Playlist</th>
+          </tr>
+          <tr>
+            <td>Grey hoodie</td>
+            <td>Own</td>
+            <td>8:30 Lecture</td>
+          </tr>
+          <tr>
+            <td>Denim jacket</td>
+            <td>Wishlist</td>
+            <td>Night Out</td>
+          </tr>
+          <tr>
+            <td>Black tee</td>
+            <td>Own</td>
+            <td>Summer Repeat</td>
+          </tr>
+        </table>
+      </section>
+
+      <footer>
+        <p><a href="mailto:yourid@uwaterloo.ca">Email me</a></p>
+      </footer>
+    </div>
+  </body>
+</html>
